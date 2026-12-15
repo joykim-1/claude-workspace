@@ -6,6 +6,14 @@
 <title>김수민 | Marketing Specialist</title>
 <meta name="description" content="데이터로 성장을 설계하는 마케터 김수민의 포트폴리오">
 <meta name="theme-color" content="#0B0F17">
+<script>
+  /* 저장된 모드를 화면이 그려지기 전에 적용 (깜빡임 방지). 기본은 다크 */
+  try {
+    if (localStorage.getItem("theme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  } catch (e) {}
+</script>
 <style>
   :root {
     --bg: #0B0F17;
@@ -13,7 +21,21 @@
     --muted: #8A93A3;
     --line: #1F2733;
     --accent: #8DB4FF;
+    --body: #C9CDD5;
+    --header-bg: rgba(11, 15, 23, .82);
     --max: 1080px;
+    color-scheme: dark;
+  }
+  /* ── 라이트 모드 (전환 버튼으로 선택) ── */
+  :root[data-theme="light"] {
+    --bg: #F7F8FA;
+    --ink: #0F1520;
+    --muted: #5B6475;
+    --line: #DDE1E8;
+    --accent: #2F5FD0;
+    --body: #2E3644;
+    --header-bg: rgba(247, 248, 250, .85);
+    color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -32,15 +54,33 @@
   /* ── 상단 메뉴 ── */
   header {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(11, 15, 23, .82);
+    background: var(--header-bg);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
   header .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
   .logo { font-weight: 700; font-size: 15px; letter-spacing: .01em; }
+  .header-right { display: flex; align-items: center; gap: 28px; }
   nav { display: flex; gap: 32px; font-size: 14px; color: var(--muted); }
   nav a { transition: color .2s; }
   nav a:hover { color: var(--ink); }
+
+  /* ── 라이트/다크 전환 버튼 ── */
+  .theme-toggle {
+    display: inline-grid; place-items: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    cursor: pointer; transition: color .2s, border-color .2s;
+  }
+  .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .theme-toggle svg { width: 17px; height: 17px; }
+  .theme-toggle .sun { display: block; }
+  .theme-toggle .moon { display: none; }
+  :root[data-theme="light"] .theme-toggle .sun { display: none; }
+  :root[data-theme="light"] .theme-toggle .moon { display: block; }
+  /* 모드 바꾸는 순간에는 모든 전환 효과를 꺼서 한 번에 바뀌게 함 (색이 섞여 보이는 현상 방지) */
+  .theme-switching, .theme-switching * { transition: none !important; }
 
   /* ── 첫 화면 ── */
   .hero { padding: 140px 0 96px; }
@@ -79,7 +119,7 @@
   .label b { color: var(--accent); font-weight: 600; margin-right: 10px; }
 
   /* ── 자기소개 ── */
-  .about p { font-size: 20px; line-height: 1.8; color: #C9CDD5; }
+  .about p { font-size: 20px; line-height: 1.8; color: var(--body); }
   .about p + p { margin-top: 20px; }
   .about p strong { color: var(--ink); font-weight: 600; }
   .about .skills { margin-top: 36px; font-size: 14px; color: var(--muted); line-height: 2; }
@@ -94,7 +134,7 @@
   .job .role { display: block; font-size: 15px; font-weight: 500; color: var(--muted); margin-top: 2px; }
   .job .info { font-size: 14px; color: var(--muted); margin-top: 2px; }
   .job ul { list-style: none; margin-top: 18px; display: grid; gap: 8px; }
-  .job li { position: relative; padding-left: 20px; color: #C9CDD5; }
+  .job li { position: relative; padding-left: 20px; color: var(--body); }
   .job li::before { content: "—"; position: absolute; left: 0; color: var(--line); }
   .job li strong { color: var(--accent); font-weight: 700; }
 
@@ -126,6 +166,8 @@
   @media (max-width: 640px) {
     .wrap { padding: 0 22px; }
     nav { gap: 18px; font-size: 13px; }
+    .header-right { gap: 16px; }
+    .theme-toggle { width: 34px; height: 34px; }
     .hero { padding: 88px 0 64px; }
     .hero h1 { margin: 20px 0 24px; }
     .hero .sub { font-size: 16px; }
@@ -148,11 +190,17 @@
 <header>
   <div class="wrap">
     <a href="#top" class="logo">Kim Soomin</a>
-    <nav>
-      <a href="#about">소개</a>
-      <a href="#career">경력</a>
-      <a href="#contact">연락처</a>
-    </nav>
+    <div class="header-right">
+      <nav>
+        <a href="#about">소개</a>
+        <a href="#career">경력</a>
+        <a href="#contact">연락처</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="라이트 모드로 전환" title="라이트 모드로 전환">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -257,6 +305,36 @@
     <a href="#top">맨 위로 ↑</a>
   </div>
 </footer>
+
+<script>
+  /* 라이트/다크 전환 버튼 */
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("themeToggle");
+    var meta = document.querySelector('meta[name="theme-color"]');
+
+    function apply(theme) {
+      var light = theme === "light";
+      if (light) { root.setAttribute("data-theme", "light"); }
+      else { root.removeAttribute("data-theme"); }
+      var label = light ? "다크 모드로 전환" : "라이트 모드로 전환";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+      if (meta) { meta.setAttribute("content", light ? "#F7F8FA" : "#0B0F17"); }
+    }
+
+    apply(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.classList.add("theme-switching");
+      apply(next);
+      void root.offsetWidth; /* 바뀐 색을 즉시 반영 */
+      root.classList.remove("theme-switching");
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  })();
+</script>
 
 </body>
 </html>
