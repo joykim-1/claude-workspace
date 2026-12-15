@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김수민 | Marketing Specialist</title>
+<meta name="description" content="데이터로 성장을 설계하는 마케터 김수민의 포트폴리오">
+<meta name="theme-color" content="#0B0F17">
+<style>
+  :root {
+    --bg: #0B0F17;
+    --ink: #ECEEF2;
+    --muted: #8A93A3;
+    --line: #1F2733;
+    --accent: #8DB4FF;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+
+  /* ── 상단 메뉴 ── */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 15, 23, .82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .logo { font-weight: 700; font-size: 15px; letter-spacing: .01em; }
+  nav { display: flex; gap: 32px; font-size: 14px; color: var(--muted); }
+  nav a { transition: color .2s; }
+  nav a:hover { color: var(--ink); }
+
+  /* ── 첫 화면 ── */
+  .hero { padding: 140px 0 96px; }
+  .eyebrow {
+    font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+  }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 80px);
+    line-height: 1.18; letter-spacing: -.035em; font-weight: 800;
+    margin: 28px 0 32px;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .sub { font-size: 18px; color: var(--muted); max-width: 560px; }
+  .hero .sub strong { color: var(--ink); font-weight: 600; }
+  .cta { display: inline-flex; gap: 10px; align-items: center; margin-top: 44px; font-weight: 600; }
+  .cta span { border-bottom: 1px solid var(--accent); padding-bottom: 2px; transition: color .2s; }
+  .cta:hover span { color: var(--accent); }
+  .cta i { font-style: normal; color: var(--accent); transition: transform .2s; }
+  .cta:hover i { transform: translateX(4px); }
+
+  /* ── 성과 숫자 ── */
+  .metrics {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .metric { padding: 36px 24px 32px 0; }
+  .metric + .metric { padding-left: 24px; border-left: 1px solid var(--line); }
+  .metric b { display: block; font-size: clamp(32px, 4vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+  .metric b small { font-size: .5em; font-weight: 700; color: var(--accent); margin-left: 2px; }
+  .metric p { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+  /* ── 공통 섹션 ── */
+  section { padding: 120px 0 0; scroll-margin-top: 60px; }
+  .row { display: grid; grid-template-columns: 220px 1fr; gap: 48px; }
+  .label { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: 6px; }
+  .label b { color: var(--accent); font-weight: 600; margin-right: 10px; }
+
+  /* ── 자기소개 ── */
+  .about p { font-size: 20px; line-height: 1.8; color: #C9CDD5; }
+  .about p + p { margin-top: 20px; }
+  .about p strong { color: var(--ink); font-weight: 600; }
+  .about .skills { margin-top: 36px; font-size: 14px; color: var(--muted); line-height: 2; }
+  .skills span { white-space: nowrap; }
+  .skills span + span::before { content: "/"; margin: 0 12px; color: var(--line); }
+
+  /* ── 경력 ── */
+  .jobs { border-top: 1px solid var(--line); }
+  .job { display: grid; grid-template-columns: 160px 1fr; gap: 32px; padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .period { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 4px; }
+  .job h3 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+  .job .role { display: block; font-size: 15px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .job .info { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .job ul { list-style: none; margin-top: 18px; display: grid; gap: 8px; }
+  .job li { position: relative; padding-left: 20px; color: #C9CDD5; }
+  .job li::before { content: "—"; position: absolute; left: 0; color: var(--line); }
+  .job li strong { color: var(--accent); font-weight: 700; }
+
+  /* ── 연락처 ── */
+  .contact { padding-bottom: 120px; }
+  .mail {
+    display: inline-block; font-size: clamp(26px, 4.4vw, 48px); font-weight: 800; letter-spacing: -.03em;
+    border-bottom: 2px solid var(--line); padding-bottom: 6px; transition: border-color .2s, color .2s;
+    overflow-wrap: anywhere;
+  }
+  .mail:hover { color: var(--accent); border-color: var(--accent); }
+  .contact-sub { margin-top: 24px; font-size: 18px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 40px; font-size: 15px; }
+  .links a, .links span { display: inline-flex; gap: 12px; }
+  .links em { font-style: normal; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .links a:hover { color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* ── 태블릿 ── */
+  @media (max-width: 900px) {
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .metric:nth-child(3) { padding-left: 0; border-left: 0; }
+    .metric:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .row { grid-template-columns: 1fr; gap: 28px; }
+  }
+  /* ── 휴대폰 ── */
+  @media (max-width: 640px) {
+    .wrap { padding: 0 22px; }
+    nav { gap: 18px; font-size: 13px; }
+    .hero { padding: 88px 0 64px; }
+    .hero h1 { margin: 20px 0 24px; }
+    .hero .sub { font-size: 16px; }
+    .metric { padding: 26px 14px 24px 0; }
+    .metric + .metric { padding-left: 14px; }
+    .metric:nth-child(3) { padding-left: 0; }
+    section { padding-top: 88px; }
+    .about p { font-size: 17px; }
+    .job { grid-template-columns: 1fr; gap: 8px; padding: 32px 0; }
+    .job h3 { font-size: 20px; }
+    .contact { padding-bottom: 88px; }
+    .contact-sub { font-size: 16px; }
+    .links { flex-direction: column; gap: 14px; }
+    .links em { width: 76px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo">Kim Soomin</a>
+    <nav>
+      <a href="#about">소개</a>
+      <a href="#career">경력</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Marketing Specialist · Seoul</p>
+      <h1>데이터로 성장을<br>설계하는 <em>마케터.</em></h1>
+      <p class="sub"><strong>김수민</strong>입니다. B2B SaaS와 DTC 브랜드에서 퍼포먼스 마케팅, SEO, 마케팅 자동화를 맡아 왔습니다.</p>
+      <a class="cta" href="#contact"><span>함께 일하기</span><i>→</i></a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="metrics">
+      <div class="metric"><b>−38<small>%</small></b><p>유입 CPL 절감<br>(6개월)</p></div>
+      <div class="metric"><b>3.4<small>%</small></b><p>유료 전환율<br>2.1%에서 개선</p></div>
+      <div class="metric"><b>12<small>만</small></b><p>인스타그램 팔로워<br>2.5만에서 성장</p></div>
+      <div class="metric"><b>4.2<small>배</small></b><p>인플루언서 캠페인<br>평균 ROAS</p></div>
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <div class="wrap row">
+      <h2 class="label"><b>01</b>About</h2>
+      <div>
+        <p>B2B SaaS 스타트업과 DTC 뷰티 브랜드에서 <strong>7년 넘게</strong> 퍼포먼스 마케팅, SEO, 콘텐츠 마케팅을 맡아 왔습니다. 광고 효율을 숫자로 증명하고, 반복 업무는 자동화해 팀이 더 중요한 일에 집중하도록 만드는 데 강점이 있습니다.</p>
+        <p>GA4·Amplitude 데이터로 채널 기여도를 다시 분석해 예산을 재분배하고, AI 도구로 콘텐츠 생산성을 높여 왔습니다. 지금은 <strong>B2B SaaS 그로스와 PLG</strong>에 가장 관심이 많습니다.</p>
+        <p class="skills"><span>Google·Meta·Naver Ads</span><span>GA4 · Amplitude</span><span>HubSpot</span><span>SEO</span><span>Looker Studio</span><span>SQL · Python</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="career">
+    <div class="wrap row">
+      <h2 class="label"><b>02</b>Career</h2>
+      <div class="jobs">
+
+        <article class="job">
+          <p class="period">2022.03 — 현재</p>
+          <div>
+            <h3>주식회사 테크노바<span class="role">마케팅 매니저</span></h3>
+            <p class="info">B2B SaaS 스타트업 · 시리즈 A · 임직원 50명</p>
+            <ul>
+              <li>Google·Meta·Naver 광고 월 5천만 원 규모 퍼포먼스 마케팅 총괄</li>
+              <li>6개월 만에 유입 CPL <strong>38% 절감</strong>, 유료 전환율 2.1% → <strong>3.4%</strong></li>
+              <li>SEO 전략으로 핵심 키워드 27개 10위권 진입, 오가닉 트래픽 <strong>2.3배</strong></li>
+              <li>HubSpot 마케팅 자동화 워크플로우 12종 구축, 뉴스레터 구독자 8,000명 확보</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <p class="period">2019.03 — 2022.02</p>
+          <div>
+            <h3>주식회사 리브랜드<span class="role">마케팅 어시스턴트</span></h3>
+            <p class="info">DTC 뷰티 브랜드 · 연매출 50억 규모</p>
+            <ul>
+              <li>인스타그램 브랜드 계정 팔로워 2.5만 → <strong>12만</strong> (3년)</li>
+              <li>인플루언서 캠페인 14건 진행, 평균 ROAS <strong>4.2배</strong></li>
+              <li>신제품 런칭 캠페인 6건 기획·집행 (시즌 한정 라인 포함)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <p class="period">2018.07 — 2018.12</p>
+          <div>
+            <h3>디지털 광고 에이전시<span class="role">마케팅 인턴</span></h3>
+            <p class="info">중소 브랜드 대상 온라인 광고 대행</p>
+            <ul>
+              <li>검색 광고 키워드 리서치 및 주간 성과 리포트 작성 지원</li>
+              <li>SNS 광고 소재 A/B 테스트 운영 보조 (클라이언트 5개사)</li>
+              <li>경쟁사 광고 모니터링 자료 정리 및 제안서 작성 참여</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap row">
+      <h2 class="label"><b>03</b>Contact</h2>
+      <div>
+        <a class="mail" href="mailto:soomin.kim@example.com">soomin.kim@example.com</a>
+        <p class="contact-sub">새로운 협업 제안을 언제든 환영합니다.</p>
+        <div class="links">
+          <a href="tel:010-1234-5678"><em>Phone</em>010-1234-5678</a>
+          <a href="https://linkedin.com/in/soomin-kim" target="_blank" rel="noopener"><em>LinkedIn</em>soomin-kim</a>
+          <span><em>Based</em>서울 마포구</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kim Soomin</span>
+    <a href="#top">맨 위로 ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

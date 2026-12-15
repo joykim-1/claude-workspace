@@ -1,0 +1,21 @@
+# 비밀값 파일 — 절대 Git에 올리지 않음 (CLAUDE.md 보안 규칙 2번)
+.env
+.env.*
+*.key
+*.pem
+id_rsa*
+*credentials*
+
+# 파이썬 임시 파일
+__pycache__/
+*.pyc
+
+# 백업 파일 — Git이 변경 기록을 남기므로 올리지 않음
+*.bak
+
+# 날씨 자동 기록 — 매일 바뀌고 동네 이름이 들어 있음
+weather/weather.txt
+
+# 윈도우 시스템 파일
+Thumbs.db
+desktop.ini
