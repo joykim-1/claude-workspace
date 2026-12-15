@@ -114,3 +114,11 @@
 - 대표님 승인 후 private 저장소 생성·업로드: https://github.com/joykim-1/claude-workspace
 - 확인: 공개범위 PRIVATE, GitHub 위 파일 10개가 로컬 커밋과 일치
 - 메모: `weather.py`·`progress.md`에 동네 이름 있음 → 공개 전환 시 먼저 정리
+
+**추가 (2026-12-15, 포트폴리오 라이트/다크 전환 버튼)**
+- 확인: 포트폴리오는 이미 다크 → 대표님 선택 A(전환 버튼)로 진행
+- 브랜치 `feature/theme-toggle`에서 작업 → main에 머지(fast-forward) → GitHub 푸시
+- 라이트 색상: 배경 #F7F8FA / 글자 #0F1520 / 포인트 #2F5FD0. 기본은 다크, 상단 오른쪽 ☀️/🌙 버튼, 선택은 브라우저에 기억(localStorage)
+- 하드코딩 색 3곳(본문 #C9CDD5 2곳, 헤더 배경)을 변수로 교체
+- 확인: Edge 화면 없는 캡처로 PC 다크·라이트, 클릭 1회/2회, 다시 열 때 유지, 휴대폰 390px 다크·라이트 점검
+- 버그 1건 수정: 전환 직후 일부 글자 색이 섞여 보임(요소별 transition) → 전환 순간 transition 끄기
