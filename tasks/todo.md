@@ -59,15 +59,15 @@
 
 ## 2026-12-15
 
-### claude-workspace → GitHub 비공개(private) 저장소 올리기 (⏳ 승인 대기)
+### claude-workspace → GitHub 비공개(private) 저장소 올리기 (✅ 완료)
 - [x] 0. 사전 점검: 비밀값 검색 → 없음 (`.env`는 기존 `.gitignore`로 이미 차단)
-- [ ] 1. `.gitignore` 보강: 제외 항목 추가 (`.bak` 백업 파일 등, 대표님 결정에 따라)
-- [ ] 2. `README.md` 폴더 구조 갱신 (weather·portfolio·docs 반영) — 수정 전 `README.md.bak` 백업
-- [ ] 3. `git init` + 이 저장소에만 쓸 커밋 작성자 이름·이메일 설정 (GitHub 비공개용 noreply 주소)
-- [ ] 4. 올라갈 파일 목록 확인 → `.env`가 빠졌는지 검증 후 대표님께 보여드리기
-- [ ] 5. 첫 커밋 `Initial setup`
-- [ ] 6. GitHub에 private 저장소 `claude-workspace` 생성 + 업로드 ← **외부 업로드, 별도 승인**
-- [ ] 7. GitHub에서 private 상태·파일 목록 확인 + progress.md 기록
+- [x] 1. `.gitignore` 보강: 제외 항목 추가 (`.bak` 백업 파일 등, 대표님 결정에 따라)
+- [x] 2. `README.md` 폴더 구조 갱신 (weather·portfolio·docs 반영) — 수정 전 `README.md.bak` 백업
+- [x] 3. `git init` + 이 저장소에만 쓸 커밋 작성자 이름·이메일 설정 (GitHub 비공개용 noreply 주소)
+- [x] 4. 올라갈 파일 목록 확인 → `.env`가 빠졌는지 검증 후 대표님께 보여드리기
+- [x] 5. 첫 커밋 `Initial setup`
+- [x] 6. GitHub에 private 저장소 `claude-workspace` 생성 + 업로드 ← **외부 업로드, 별도 승인**
+- [x] 7. GitHub에서 private 상태·파일 목록 확인 + progress.md 기록
 
 ---
 

@@ -104,3 +104,13 @@
 - 대표님 요청: 세련되게 + 어두운 배경. 컬러: 네이비 블랙 #0B0F17 / 오프화이트 #ECEEF2 / 포인트 밝은 네이비 #8DB4FF
 - 레이아웃: 큰 문장 첫 화면, 성과 숫자 4개 줄, 선으로 구분한 경력, 큰 이메일 연락처 (직전 버전 portfolio/index.html.bak 백업)
 - PC·휴대폰 캡처 확인, 기술 목록 글자 크기 버그 1건 수정
+
+**추가 (2026-12-15, GitHub 비공개 저장소 업로드)**
+- GitHub CLI 로그인: 계정 `joykim-1`, Git 연동(HTTPS) 설정
+- `.gitignore` 보강: `*.bak`, `weather/weather.txt`, `Thumbs.db`, `desktop.ini` 추가 (직전 버전 `.gitignore.bak`)
+- `README.md` 폴더 구조 갱신: weather·portfolio·docs, "GitHub에 올라가지 않는 파일" 표 추가 (직전 버전 `README.md.bak`)
+- `git init` (브랜치 main), 이 저장소 전용 작성자 `joykim-1` + GitHub noreply 이메일 (실제 이메일 미사용)
+- 첫 커밋 `Initial setup` (파일 10개). `.env`·백업 파일·weather.txt 제외 확인
+- 대표님 승인 후 private 저장소 생성·업로드: https://github.com/joykim-1/claude-workspace
+- 확인: 공개범위 PRIVATE, GitHub 위 파일 10개가 로컬 커밋과 일치
+- 메모: `weather.py`·`progress.md`에 동네 이름 있음 → 공개 전환 시 먼저 정리
