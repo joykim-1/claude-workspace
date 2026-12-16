@@ -94,3 +94,15 @@
 - [ ] 2b. (대표님) Root Directory는 비워둔 채(저장소 맨 위) → Deploy
 - [ ] 3. 배포 주소 접속 확인: PC·휴대폰 크기, 다크·라이트 전환 + progress.md 기록
 - 참고: 저장소는 비공개 유지. 인터넷에는 `portfolio` 폴더만 공개됨
+
+### 포트폴리오 방명록 (Supabase) — 진행 중 (대표님 OK 2026-12-16)
+- [x] 1. `.env.local` 만들기: `SUPABASE_URL`, `SUPABASE_ANON_KEY` (기존 `.gitignore`의 `.env.*`로 이미 차단됨 — 확인 완료)
+- [x] 2. `.gitignore`에 `portfolio/config.js` 추가 (키가 들어가는 생성 파일)
+- [x] 3. `scripts/build-config.js`: `.env.local`(로컬) 또는 Vercel 환경변수 → `portfolio/config.js` 생성. 추가 설치 없음(Node 기본 기능만)
+- [x] 4. `supabase/messages.sql`: messages 테이블(id, name, content, created_at) + RLS(누구나 읽기·쓰기, 수정·삭제 불가) + 글자 수 제한
+- [x] 5. (대표님) Supabase SQL Editor에서 4번 실행
+- [x] 6. `portfolio/index.html` 백업(.bak) 후 맨 아래에 방명록 폼 + 목록 추가 (다크·라이트 색 맞춤, 외부 라이브러리 없이 fetch 사용, 글은 textContent로 표시)
+- [ ] 7. 로컬 테스트: config 생성 → 로컬 서버(`python -m http.server`)로 열기 → 목록 불러오기 확인 → 글 1개 작성 테스트 ← **외부 저장, 별도 승인**
+- [x] 8. PC·휴대폰 크기, 다크·라이트 화면 캡처 확인 → 대표님께 보여드리기
+- [x] 9. `vercel.json`에 buildCommand 추가 + (대표님) Vercel 환경변수 2개 입력 안내
+- [x] 10. 커밋·푸시 ← **대표님 승인 후**

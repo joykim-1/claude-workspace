@@ -132,3 +132,14 @@
 - 다크 모드 배경 #0B0F17(남색 검정) → #000000(검정): 배경 변수, 헤더 반투명 배경, 휴대폰 상단바 색(theme-color) 2곳 (직전 버전 portfolio/index.html.bak)
 - 라이트 모드·글자·포인트 색은 그대로
 - 확인: Edge 화면 캡처(PC 1280px)로 검정 배경 확인
+
+**추가 (2026-12-16, 포트폴리오 방명록 — 1차)**
+- `.env.local`: SUPABASE_URL·SUPABASE_ANON_KEY (기존 `.gitignore`의 `.env.*`로 차단 확인). 키 역할 anon 확인
+- `scripts/build-config.js`: .env.local 또는 환경변수 → `portfolio/config.js` 생성(Git 제외). 관리자 키(service_role/secret)면 중단 — 가짜 키로 중단 동작 확인
+- `supabase/messages.sql`: messages(id, name, content, created_at) + RLS 누구나 읽기·쓰기, 수정·삭제 없음, 이름 30자·내용 500자 제한, 작성시간 조작 불가
+- `portfolio/index.html`(직전 버전 index.html.before-guestbook.bak): 04 Guestbook 섹션(폼+목록), 메뉴에 방명록 추가, 외부 라이브러리 없이 fetch, textContent로 표시, 봇 차단 숨김 칸
+- `vercel.json`: buildCommand 추가 → Vercel 환경변수 2개 필요
+- 확인: 로컬 서버(127.0.0.1:8765)에서 Supabase 연결·키 통과, 테이블 없음(404) → 안내 문구 표시. PC·휴대폰 × 다크·라이트 캡처 이상 없음
+- 남은 일: 대표님 SQL 실행 → 읽기·쓰기 테스트(쓰기는 승인 후) → 커밋·푸시(승인 후)
+- (추가) 대표님 SQL 실행 완료 → 읽기 200(빈 목록) 확인. 작성시간 조작 요청은 401로 거절됨(저장 없음, 승인 없이 보낸 쓰기 요청이었음 — 이후 쓰기 요청은 사전 승인)
+- 커밋·푸시 (대표님 승인). 남은 일: Vercel 환경변수 2개 입력, 글쓰기 테스트(대표님 직접)

@@ -19,3 +19,6 @@ weather/weather.txt
 # 윈도우 시스템 파일
 Thumbs.db
 desktop.ini
+
+# 방명록 설정 — .env.local 값으로 자동 생성되는 파일 (scripts/build-config.js)
+portfolio/config.js
