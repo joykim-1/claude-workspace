@@ -127,3 +127,8 @@
 - 대표님이 Vercel 배포를 직접 하기로 결정 → 저장소 맨 위에 `vercel.json` 추가, main 커밋·푸시 (9d56c16)
 - 첫 주소 연결(rewrite)만 쓰면 저장소 전체 파일(progress.md·weather.py 등)이 공개됨 → `outputDirectory: "portfolio"`로 포트폴리오 폴더만 배포되게 함
 - 미확인: 실제 Vercel 배포 결과 (대표님 배포 후 확인 예정)
+
+**추가 (2026-12-16, 포트폴리오 배경 검정으로)**
+- 다크 모드 배경 #0B0F17(남색 검정) → #000000(검정): 배경 변수, 헤더 반투명 배경, 휴대폰 상단바 색(theme-color) 2곳 (직전 버전 portfolio/index.html.bak)
+- 라이트 모드·글자·포인트 색은 그대로
+- 확인: Edge 화면 캡처(PC 1280px)로 검정 배경 확인

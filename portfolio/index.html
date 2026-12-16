@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김수민 | Marketing Specialist</title>
 <meta name="description" content="데이터로 성장을 설계하는 마케터 김수민의 포트폴리오">
-<meta name="theme-color" content="#0B0F17">
+<meta name="theme-color" content="#000000">
 <script>
   /* 저장된 모드를 화면이 그려지기 전에 적용 (깜빡임 방지). 기본은 다크 */
   try {
@@ -16,13 +16,13 @@
 </script>
 <style>
   :root {
-    --bg: #0B0F17;
+    --bg: #000000;
     --ink: #ECEEF2;
     --muted: #8A93A3;
     --line: #1F2733;
     --accent: #8DB4FF;
     --body: #C9CDD5;
-    --header-bg: rgba(11, 15, 23, .82);
+    --header-bg: rgba(0, 0, 0, .82);
     --max: 1080px;
     color-scheme: dark;
   }
@@ -320,7 +320,7 @@
       var label = light ? "다크 모드로 전환" : "라이트 모드로 전환";
       btn.setAttribute("aria-label", label);
       btn.setAttribute("title", label);
-      if (meta) { meta.setAttribute("content", light ? "#F7F8FA" : "#0B0F17"); }
+      if (meta) { meta.setAttribute("content", light ? "#F7F8FA" : "#000000"); }
     }
 
     apply(root.getAttribute("data-theme") === "light" ? "light" : "dark");
