@@ -122,3 +122,8 @@
 - 하드코딩 색 3곳(본문 #C9CDD5 2곳, 헤더 배경)을 변수로 교체
 - 확인: Edge 화면 없는 캡처로 PC 다크·라이트, 클릭 1회/2회, 다시 열 때 유지, 휴대폰 390px 다크·라이트 점검
 - 버그 1건 수정: 전환 직후 일부 글자 색이 섞여 보임(요소별 transition) → 전환 순간 transition 끄기
+
+**추가 (2026-12-16, Vercel 배포 준비)**
+- 대표님이 Vercel 배포를 직접 하기로 결정 → 저장소 맨 위에 `vercel.json` 추가, main 커밋·푸시 (9d56c16)
+- 첫 주소 연결(rewrite)만 쓰면 저장소 전체 파일(progress.md·weather.py 등)이 공개됨 → `outputDirectory: "portfolio"`로 포트폴리오 폴더만 배포되게 함
+- 미확인: 실제 Vercel 배포 결과 (대표님 배포 후 확인 예정)

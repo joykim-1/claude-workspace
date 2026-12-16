@@ -82,3 +82,15 @@
 - [x] 3. PC·휴대폰 크기, 다크·라이트 둘 다 화면 캡처로 확인 → 대표님께 보여드리기
 - [x] 4. 대표님 OK 후 main에 머지
 - [x] 5. GitHub에 푸시 + progress.md 기록
+
+---
+
+## 2026-12-16
+
+### 포트폴리오 웹 배포 (Vercel, 대표님이 직접 배포)
+- [ ] 0. 내용 결정: 샘플(김수민) 그대로 공개할지 / 본인 내용으로 바꿀지. LinkedIn 링크(실존 계정일 수 있음) 제거 또는 교체
+- [ ] 1. (대표님) Vercel 가입 → GitHub 저장소 `claude-workspace` 가져오기(Import)
+- [x] 2a. 저장소 맨 위 `vercel.json` 추가 (`outputDirectory: portfolio`) → main 커밋·푸시 (9d56c16)
+- [ ] 2b. (대표님) Root Directory는 비워둔 채(저장소 맨 위) → Deploy
+- [ ] 3. 배포 주소 접속 확인: PC·휴대폰 크기, 다크·라이트 전환 + progress.md 기록
+- 참고: 저장소는 비공개 유지. 인터넷에는 `portfolio` 폴더만 공개됨
